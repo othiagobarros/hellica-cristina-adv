@@ -1,36 +1,15 @@
-SITE HÉLLICA CRISTINA — PUBLICAÇÃO NO GITHUB PAGES
-==================================================
+SITE COMPLETO — HÉLLICA CRISTINA (pacote de teste)
+====================================================
+Estrutura:
+  index.html        -> página menu (Sou empresa / Sou trabalhador)
+  empresas/         -> site empresarial (versão pro)
+  trabalhadores/    -> site do trabalhador (versão moderna)
+  assets/           -> logo, favicon e imagem de compartilhamento do menu
 
-ESTRUTURA
-- index.html + css/ + js/ + assets/ ......... versão moderna (trabalhador), na raiz do site
-- empresas/index.html + css/ + js/ + assets/  versão luxo (empresas), em /empresas
-Exemplo: se o site ficar em usuario.github.io/hellica-cristina,
-a versão luxo fica em usuario.github.io/hellica-cristina/empresas
+Como testar: suba TODOS os arquivos num repositório só do GitHub Pages
+(ou abra com um servidor local). Não abra o index.html direto do disco,
+porque os links internos precisam de servidor.
 
-PUBLICAR (uma vez)
-1. Entre em github.com e clique em New repository.
-2. Nome sugerido: hellica-cristina (público). Crie o repositório.
-3. Na página do repositório: Add file > Upload files.
-4. Arraste TODOS os arquivos e pastas desta pasta (index.html, css, js,
-   assets, empresas e este LEIA-ME) para a área de upload e clique em
-   Commit changes. Importante: o index.html precisa ficar na raiz.
-5. Vá em Settings > Pages.
-6. Em "Build and deployment": Source = Deploy from a branch,
-   Branch = main, pasta = /(root). Clique em Save.
-7. Aguarde 1-2 minutos e recarregue a página de Settings > Pages:
-   o link do site aparece no topo.
-
-ATUALIZAR DEPOIS
-- Textos: edite o index.html (raiz ou empresas/) — as seções estão
-  marcadas com comentários, ex.: <!-- ===== SEÇÃO: SOBRE ===== -->
-- Cores: edite css/style.css, variáveis em :root no topo do arquivo.
-- Fotos/logo: substitua os arquivos dentro de assets/ mantendo o
-  mesmo nome, ou troque o caminho no HTML.
-- Depois de editar, suba os arquivos alterados de novo no GitHub
-  (Add file > Upload files) — o site atualiza sozinho em minutos.
-
-DOMÍNIO PRÓPRIO (opcional, depois)
-Com um domínio registrado (ex.: hellicacristina.com.br), basta
-configurar o DNS apontando para o GitHub Pages e informar o domínio
-em Settings > Pages > Custom domain. O mesmo site passa a abrir no
-domínio dela, sem mudar nenhum arquivo.
+Domínio: quando registrar (ex.: hellicacristina.adv.br no Registro.br),
+aponte o domínio para este mesmo repositório/hospedagem e ajuste as
+meta tags og:image/og:url de cada página para o endereço final.

@@ -1,8 +1,8 @@
 <!-- ============================================================
-     HÉLLICA CRISTINA — Versão luxo — empresas/empregador
+     HÉLLICA CRISTINA — Advocacia trabalhista para empresas
      Estrutura: index.html + css/style.css + js/script.js + assets/
      Para editar textos, procure o trecho nesta página.
-     Para trocar fotos/logo, substitua os arquivos em assets/.
+     Para trocar logo/imagens, substitua os arquivos em assets/.
      ============================================================ -->
 <!doctype html>
 <html lang="pt-BR">
@@ -10,162 +10,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<!-- ===== Prévia ao compartilhar o link (WhatsApp, Instagram) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Héllica Cristina — Advocacia">
+<meta property="og:title" content="Héllica Cristina — Advocacia Trabalhista para Empresas">
+<meta property="og:description" content="Defesa em reclamações, prevenção de passivo, compliance e consultoria para RH e gestão. OAB/TO 10.784. Escritório on-line.">
+<meta property="og:url" content="https://othiagobarros.github.io/hellica-cristina-adv-empresa/">
+<meta property="og:image" content="https://othiagobarros.github.io/hellica-cristina-adv-empresa/assets/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>Héllica Cristina — Advocacia Trabalhista para Empresas</title>
 <meta name="description" content="Advocacia trabalhista para empregadores e empresas: defesa, prevenção de passivo, compliance e consultoria para RH. Héllica Cristina, OAB/TO 10.784. Escritório on-line.">
+<!-- ===== Fontes: serifada de autoridade + sans legível ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<!-- ===== ESTILOS (arquivo separado: css/style.css) ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ===== Estilos (arquivo separado: css/style.css) ===== -->
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<!-- ===== CABEÇALHO ===== -->
+<!-- ============================================================
+     CABEÇALHO — logo, navegação e chamada para consulta
+     ============================================================ -->
 <header id="header">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Héllica Cristina — início"><img src="assets/logo-cabecalho.png" alt="Héllica Cristina — Advogada"></a>
-    <nav id="nav">
-      <a href="#frentes">Atuação</a>
+    <a class="brand" href="#inicio" aria-label="Héllica Cristina — início">
+      <img src="assets/logo-cabecalho.png" alt="Héllica Cristina — Advogada" width="1434" height="362">
+    </a>
+    <nav id="nav" aria-label="Navegação principal">
       <a href="#situacoes">Situações</a>
+      <a href="#frentes">Atuação</a>
       <a href="#metodo">Método</a>
       <a href="#sobre">Sobre</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn small" href="#contato">Consulta reservada</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="btn small" href="#contato"><span>Consulta reservada</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span>Menu</span></button>
   </div>
 </header>
 
-<div class="hero" id="inicio">
+<main id="conteudo">
+
+<!-- ============================================================
+     ABERTURA — oferta clara em segundos + triagem útil
+     ============================================================ -->
+<section class="hero" id="inicio">
   <div class="hero-bg" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="hero-inner">
       <p class="label">Advocacia trabalhista para empresas</p>
-      <h1>Patrimônio se constrói.<br><em>Também se protege.</em></h1>
-      <p>Defesa e estratégia trabalhista para empregadores que tratam a própria empresa com seriedade — do processo que já chegou à prevenção que evita o próximo.</p>
+      <h1>Quem emprega precisa de <em>estratégia</em>, não de surpresa.</h1>
+      <p class="hero-sub">Defesa em reclamações, prevenção de passivo e consultoria para RH e gestão — com linguagem clara, sigilo profissional e análise individual de cada caso.</p>
       <div class="hero-cta">
-        <a class="btn solid" href="https://wa.me/5563992371552?text=Ol%C3%A1%2C%20Dra.%20H%C3%A9llica.%20Sou%20empres%C3%A1rio(a)%20e%20gostaria%20de%20uma%20consulta%20sobre%20uma%20quest%C3%A3o%20trabalhista%20da%20minha%20empresa." target="_blank" rel="noopener">Falar com a advogada</a>
-        <a class="btn" href="#frentes">Conhecer a atuação</a>
+        <a class="btn solid" href="https://wa.me/5563992371552?text=Ol%C3%A1%2C%20Dra.%20H%C3%A9llica.%20Sou%20empres%C3%A1rio(a)%20e%20gostaria%20de%20uma%20consulta%20sobre%20uma%20quest%C3%A3o%20trabalhista%20da%20minha%20empresa." target="_blank" rel="noopener"><span>Falar com a advogada</span></a>
+        <a class="btn" href="#situacoes"><span>Reconhecer minha situação</span></a>
       </div>
-      <div class="creds">
-        <span><b>Héllica Cristina</b></span>
-        <span>OAB/TO 10.784</span>
-        <span>Especialista em Direito do Trabalho</span>
-        <span>Escritório on-line</span>
-      </div>
+      <ul class="creds">
+        <li><b>Héllica Cristina</b></li>
+        <li>OAB/TO 10.784</li>
+        <li>Especialista em Direito do Trabalho</li>
+        <li>Escritório on-line</li>
+      </ul>
     </div>
-  </div>
-</div>
 
-<div class="manifesto">
-  <div class="wrap reveal">
-    <img class="mono" src="assets/monograma-manifesto.png" alt="" aria-hidden="true">
-    <blockquote>“Quem emprega carrega responsabilidades que poucos enxergam. <span>Minha atuação é para que o Direito do Trabalho seja um aliado da sua gestão</span> — não uma surpresa no caixa.”</blockquote>
-    <p>Atendimento reservado, linguagem clara e estratégia desenhada para a realidade de cada empresa: prevenir o passivo, conduzir o conflito e negociar com firmeza quando negociar é o melhor caminho.</p>
-  </div>
-</div>
-
-<hr class="rule">
-
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
-<section id="frentes">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="label">Frentes de atuação</p>
-      <h2>Um escritório, <em>seis frentes</em><br>ao lado do empregador</h2>
-      <p class="lead">Toque em cada frente para ver como ela se aplica à rotina da sua empresa.</p>
-    </div>
-    <div id="frentesList"></div>
+    <!-- Cartão de triagem: o que separar para a primeira conversa -->
+    <aside class="triagem" aria-labelledby="triagem-titulo">
+      <p class="triagem-kicker">Primeira conversa</p>
+      <h2 id="triagem-titulo">Recebeu uma citação? O prazo já está correndo.</h2>
+      <p>Separe o que tiver destes documentos. Eles são a base da análise — e do que pode ser feito a tempo.</p>
+      <ul class="checklist">
+        <li>Notificação ou citação recebida</li>
+        <li>Contrato de trabalho</li>
+        <li>Registros de ponto</li>
+        <li>Holerites e comprovantes</li>
+        <li>Termo de rescisão, se houver</li>
+      </ul>
+      <a class="triagem-link" href="#contato">Enviar o resumo da situação <span aria-hidden="true">→</span></a>
+    </aside>
   </div>
 </section>
 
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
+<!-- ============================================================
+     PRINCÍPIOS — como o atendimento é conduzido
+     ============================================================ -->
+<div class="principios">
+  <div class="wrap principios-grid">
+    <p><b>Sigilo profissional</b><span>Tudo o que é compartilhado na consulta é protegido pelo Estatuto da Advocacia.</span></p>
+    <p><b>Linguagem clara</b><span>Caminhos, riscos e custos explicados sem juridiquês, para a empresa decidir informada.</span></p>
+    <p><b>Sem promessas</b><span>Nenhum resultado é garantido. O que se oferece é técnica, estratégia e transparência.</span></p>
+  </div>
+</div>
+
+<!-- ============================================================
+     SITUAÇÕES — o empregador se reconhece e já preenche o contato
+     ============================================================ -->
 <section class="situacoes" id="situacoes">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">Situações frequentes</p>
-      <h2>Reconhece alguma<br><em>destas cenas?</em></h2>
-      <p class="lead">Selecione a situação mais próxima da sua. Ela já entra preenchida no formulário de contato, no fim da página.</p>
+      <h2>Reconhece alguma <em>destas cenas?</em></h2>
+      <p class="lead">Selecione a situação mais próxima da sua. Ela entra preenchida no formulário de contato, no fim da página.</p>
     </div>
-    <div class="sit-grid reveal" id="sitGrid"></div>
+    <div class="sit-grid reveal">
+      <button type="button" class="sit" data-tema="Recebi uma notificação ou citação trabalhista">
+        <h3>Chegou uma citação</h3>
+        <p>A empresa foi notificada de uma reclamação e o prazo já está correndo.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="sit" data-tema="Ex-funcionário ameaça processar a empresa">
+        <h3>Ameaça de processo</h3>
+        <p>Um ex-colaborador sinalizou que vai buscar a Justiça do Trabalho.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="sit" data-tema="Quero organizar a empresa para evitar processos">
+        <h3>Casa desorganizada</h3>
+        <p>Jornada, contratos e rotinas de RH precisam de revisão preventiva.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="sit" data-tema="Demissão delicada ou funcionário com estabilidade">
+        <h3>Demissão delicada</h3>
+        <p>Desligamento que exige cuidado: estabilidade, afastamento ou conflito.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="sit" data-tema="Quero negociar um acordo trabalhista">
+        <h3>Acordo em vista</h3>
+        <p>Encerrar um conflito negociando, com segurança e custo previsível.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="sit" data-tema="Terceirização ou contratação de prestadores">
+        <h3>Terceiros e PJ</h3>
+        <p>Contratar prestadores e empresas sem criar vínculo ou passivo oculto.</p>
+        <span class="go">Selecionar e falar <span aria-hidden="true">→</span></span>
+      </button>
+    </div>
     <p class="sit-note">Nenhuma situação é igual à outra. O primeiro passo é sempre entender os fatos — com sigilo absoluto.</p>
   </div>
 </section>
 
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
-<section id="metodo">
+<!-- ============================================================
+     FRENTES DE ATUAÇÃO — acordeão nativo, conteúdo no HTML
+     ============================================================ -->
+<section id="frentes">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">Método de trabalho</p>
-      <h2>Discrição, estratégia<br>e <em>previsibilidade</em></h2>
+      <h2>Seis frentes <em>ao lado do empregador</em></h2>
+      <p class="lead">Abra cada frente para ver como ela se aplica à rotina da sua empresa.</p>
     </div>
-    <div class="steps reveal">
-      <div class="step"><div class="big">01</div><h3>Escuta e diagnóstico</h3><p>Você apresenta o caso ou a rotina da empresa. Analiso documentos, prazos e riscos antes de qualquer decisão.</p></div>
-      <div class="step"><div class="big">02</div><h3>Estratégia sob medida</h3><p>Caminhos possíveis apresentados com clareza: defender, negociar, ajustar a operação — e o custo de cada um.</p></div>
-      <div class="step"><div class="big">03</div><h3>Execução conduzida</h3><p>Defesas, acordos, contratos e rotinas internas executados com acompanhamento próximo, sem juridiquês.</p></div>
-      <div class="step"><div class="big">04</div><h3>Prevenção contínua</h3><p>A empresa sai do caso mais organizada do que entrou: processos ajustados para o problema não se repetir.</p></div>
+
+    <div class="frentes reveal">
+      <details class="frente" open>
+        <summary><h3>Defesa em reclamações trabalhistas</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>A empresa foi citada ou recebeu notificação? A defesa começa pela análise completa do caso: documentos, prazos, provas e os pedidos feitos contra a empresa. A partir daí, define-se a estratégia — contestar, produzir provas, recorrer ou negociar — sempre com clareza sobre riscos e custos.</p>
+          <ul>
+            <li>Análise da reclamação e dos prazos</li>
+            <li>Elaboração da defesa e das provas</li>
+            <li>Audiências e acompanhamento do processo</li>
+            <li>Recursos e fase de execução</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="frente">
+        <summary><h3>Prevenção e compliance trabalhista</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>Muitos passivos nascem de rotinas desorganizadas: jornada sem controle, funções acumuladas sem registro, verbas pagas por fora. A frente preventiva revisa a operação da empresa e ajusta o que gera risco, antes que vire processo.</p>
+          <ul>
+            <li>Auditoria preventiva de rotinas e documentos</li>
+            <li>Revisão de jornada, horas extras e banco de horas</li>
+            <li>Políticas internas e regulamento da empresa</li>
+            <li>Adequação de práticas à legislação vigente</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="frente">
+        <summary><h3>Consultoria para RH e gestão</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>Um canal direto para as decisões do dia a dia: contratar, promover, advertir, demitir. A consultoria dá respaldo jurídico às escolhas da gestão e evita que decisões simples se transformem em passivo.</p>
+          <ul>
+            <li>Orientação em admissões e desligamentos</li>
+            <li>Medidas disciplinares com segurança</li>
+            <li>Gestão de afastamentos e estabilidade</li>
+            <li>Suporte contínuo ao RH e à diretoria</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="frente">
+        <summary><h3>Acordos e negociações</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>Nem todo conflito precisa virar processo — e nem todo processo precisa ir até o fim. Negociar bem, no momento certo, pode custar menos do que litigar por anos. A condução da negociação protege a empresa e encerra o assunto com segurança jurídica.</p>
+          <ul>
+            <li>Acordos extrajudiciais homologados</li>
+            <li>Negociação em processos em andamento</li>
+            <li>Rescisões negociadas (art. 484-A da CLT)</li>
+            <li>Estratégia de valores e condições</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="frente">
+        <summary><h3>Contratos e documentos internos</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>Contrato de trabalho genérico, copiado da internet, raramente protege a empresa. Documentos bem desenhados — para a função, o setor e a realidade da operação — são a primeira linha de defesa do empregador.</p>
+          <ul>
+            <li>Contratos de trabalho sob medida</li>
+            <li>Contratos com prestadores e terceirizados</li>
+            <li>Termos de confidencialidade e não concorrência</li>
+            <li>Aditivos, políticas e comunicados internos</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="frente">
+        <summary><h3>Treinamento de lideranças</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <div class="frente-body">
+          <p>Gerentes e supervisores são a voz da empresa no dia a dia — e muitas reclamações nascem de uma conversa mal conduzida. Treinar lideranças em boas práticas trabalhistas reduz conflitos e fortalece a cultura da empresa.</p>
+          <ul>
+            <li>Boas práticas na gestão de pessoas</li>
+            <li>Prevenção de assédio e discriminação</li>
+            <li>Como conduzir advertências e feedbacks</li>
+            <li>Conduta em desligamentos delicados</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
-<hr class="rule">
+<!-- ============================================================
+     MÉTODO — sequência real de trabalho, em quatro passos
+     ============================================================ -->
+<section class="metodo" id="metodo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Discrição, estratégia <em>e previsibilidade</em></h2>
+      <p class="lead">O mesmo cuidado em cada caso: primeiro os fatos, depois os caminhos — nunca o contrário.</p>
+    </div>
+    <ol class="steps reveal">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Escuta e diagnóstico</h3>
+        <p>Você apresenta o caso ou a rotina da empresa. Documentos, prazos e riscos são analisados antes de qualquer decisão.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Estratégia sob medida</h3>
+        <p>Caminhos possíveis apresentados com clareza: defender, negociar, ajustar a operação — e o custo de cada um.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Execução conduzida</h3>
+        <p>Defesas, acordos, contratos e rotinas internas executados com acompanhamento próximo, sem juridiquês.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">4</span>
+        <h3>Prevenção contínua</h3>
+        <p>A empresa sai do caso mais organizada do que entrou: processos ajustados para o problema não se repetir.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
+<!-- ============================================================
+     SOBRE — identidade, credenciais e forma de atendimento
+     ============================================================ -->
 <section id="sobre">
   <div class="wrap sobre-grid">
     <div class="frame reveal">
       <div class="frame-in">
-        <img class="mono" src="assets/monograma-manifesto.png" alt="Monograma HC">
-        <div>
-          <p class="nome">Héllica<br>Cristina</p>
-          <p class="cargo" style="margin-top:14px">Advogada · OAB/TO 10.784</p>
-        </div>
+        <img class="mono" src="assets/monograma-manifesto.png" alt="Monograma HC" width="245" height="322">
+        <p class="nome">Héllica<br>Cristina</p>
+        <p class="cargo">Advogada · OAB/TO 10.784</p>
       </div>
     </div>
     <div class="sobre-txt reveal">
-      <p class="label">Sobre a advogada</p>
-      <h2 style="margin-top:22px">Especialização em Direito do Trabalho, <em>olhar de gestão</em></h2>
+      <h2>Especialização em Direito do Trabalho, <em>olhar de gestão</em></h2>
       <p><b>Héllica Cristina</b> é advogada trabalhista, especialista em Direito do Trabalho, com escritório on-line e atendimento a empresas de forma remota e reservada.</p>
       <p>A atuação é voltada ao lado do empregador: defender a empresa nos processos, organizar a casa para prevenir passivos e dar segurança jurídica às decisões de quem contrata, gere pessoas e assume riscos todos os dias.</p>
       <p>Cada caso é tratado individualmente, com análise dos fatos e dos documentos — sem fórmulas prontas e sem promessas. O que se oferece é técnica, estratégia e transparência sobre os caminhos possíveis.</p>
-      <div class="assinatura"><span class="linha"></span><span>Escritório on-line · Atendimento remoto</span></div>
+      <dl class="credenciais">
+        <div><dt>Registro</dt><dd>OAB/TO 10.784</dd></div>
+        <div><dt>Especialidade</dt><dd>Direito do Trabalho</dd></div>
+        <div><dt>Atendimento</dt><dd>On-line, para todo o Brasil</dd></div>
+        <div><dt>Contato direto</dt><dd>(63) 99237-1552</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<hr class="rule">
-
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
-<section id="duvidas">
+<!-- ============================================================
+     DÚVIDAS — perguntas frequentes de quem emprega
+     ============================================================ -->
+<section class="duvidas" id="duvidas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">Dúvidas de quem emprega</p>
-      <h2>Perguntas <em>frequentes</em></h2>
+      <h2>Perguntas de <em>quem emprega</em></h2>
     </div>
-    <div id="faqList" class="reveal"></div>
+    <div class="faqs reveal">
+      <details class="faq">
+        <summary><h3>Recebi uma citação trabalhista. Qual é o primeiro passo?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>Não ignore o prazo. Reúna a notificação, o contrato do ex-funcionário, registros de ponto, holerites e o termo de rescisão, e procure orientação de imediato. A defesa é construída a partir desses documentos, e o tempo de análise faz diferença na estratégia.</p>
+      </details>
+      <details class="faq">
+        <summary><h3>Vale a pena fazer acordo ou é melhor defender até o fim?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>Depende do caso: dos pedidos feitos, das provas disponíveis, do custo do processo ao longo dos anos e do impacto na operação. Na consulta, esses cenários são apresentados com riscos e custos, para a decisão ser da empresa — informada, não no escuro.</p>
+      </details>
+      <details class="faq">
+        <summary><h3>Minha empresa é pequena. Preciso mesmo de consultoria trabalhista?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>Empresas menores costumam ser as mais expostas, porque acumulam funções e nem sempre têm RH estruturado. Uma revisão preventiva das rotinas ajuda a identificar riscos antes que eles virem processo.</p>
+      </details>
+      <details class="faq">
+        <summary><h3>Como funciona o atendimento on-line?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>As consultas acontecem por vídeo ou WhatsApp, e os documentos são enviados digitalmente. O acompanhamento de processos e da consultoria é feito à distância, com comunicação direta com a advogada, sem intermediários.</p>
+      </details>
+      <details class="faq">
+        <summary><h3>As informações da minha empresa ficam em sigilo?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>Sim. O sigilo profissional é garantido pelo Estatuto da Advocacia (Lei nº 8.906/94) e cobre tudo o que for compartilhado na consulta, mesmo que a empresa não siga com a contratação.</p>
+      </details>
+      <details class="faq">
+        <summary><h3>Você atende empresas de quais cidades?</h3><span class="plus" aria-hidden="true">+</span></summary>
+        <p>O escritório é on-line, o que permite atender empresas em todo o Brasil. A advogada é inscrita na OAB/TO sob o nº 10.784.</p>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- ===== SEÇÃO: CONTEÚDO ===== -->
+<!-- ============================================================
+     CONTATO — formulário que monta a mensagem do WhatsApp
+     ============================================================ -->
 <section class="contato" id="contato">
-  <img class="wm" src="assets/monograma-manifesto.png" alt="" aria-hidden="true">
+  <img class="wm" src="assets/monograma-manifesto.png" alt="" aria-hidden="true" width="245" height="322">
   <div class="wrap contato-grid">
     <div class="contato-info reveal">
-      <p class="label">Consulta reservada</p>
-      <h2 style="margin-top:22px">Vamos conversar sobre <em>a sua empresa?</em></h2>
+      <h2>Vamos conversar sobre <em>a sua empresa?</em></h2>
       <p>Preencha ao lado e a mensagem chega pronta no WhatsApp do escritório. O atendimento é on-line, com sigilo profissional garantido pelo Estatuto da Advocacia.</p>
-      <div class="contato-linhas">
-        <div><span>WhatsApp</span><b>(63) 99237-1552</b></div>
-        <div><span>Advogada</span><b>Héllica Cristina</b></div>
-        <div><span>Registro</span><b>OAB/TO 10.784</b></div>
-        <div><span>Atendimento</span><b>On-line, para todo o Brasil</b></div>
-      </div>
+      <dl class="contato-linhas">
+        <div><dt>WhatsApp</dt><dd>(63) 99237-1552</dd></div>
+        <div><dt>Advogada</dt><dd>Héllica Cristina</dd></div>
+        <div><dt>Registro</dt><dd>OAB/TO 10.784</dd></div>
+        <div><dt>Atendimento</dt><dd>On-line, para todo o Brasil</dd></div>
+      </dl>
     </div>
-    <form id="form" class="reveal">
+
+    <form id="form" class="reveal" novalidate>
       <div class="field">
-        <label for="nome">Seu nome</label>
-        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required>
+        <label for="nome">Seu nome <span aria-hidden="true">*</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required aria-describedby="nome-erro">
+        <p class="erro" id="nome-erro" hidden>Informe seu nome para a advogada saber com quem fala.</p>
       </div>
       <div class="field">
         <label for="empresa">Empresa</label>
@@ -173,32 +369,46 @@
       </div>
       <div class="field">
         <label for="tema">Assunto</label>
-        <select id="tema" name="tema"></select>
+        <select id="tema" name="tema">
+          <option>Recebi uma notificação ou citação trabalhista</option>
+          <option>Ex-funcionário ameaça processar a empresa</option>
+          <option>Quero organizar a empresa para evitar processos</option>
+          <option>Demissão delicada ou funcionário com estabilidade</option>
+          <option>Quero negociar um acordo trabalhista</option>
+          <option>Terceirização ou contratação de prestadores</option>
+          <option value="Outro assunto trabalhista da empresa">Outro assunto</option>
+        </select>
       </div>
       <div class="field">
         <label for="mensagem">Resumo da situação</label>
         <textarea id="mensagem" name="mensagem" placeholder="Conte, em poucas linhas, o que está acontecendo. Sem nomes de funcionários, se preferir."></textarea>
       </div>
-      <button class="btn solid" type="submit" style="align-self:flex-start">Enviar pelo WhatsApp</button>
-      <p class="form-note">Ao enviar, você é direcionado ao WhatsApp com a mensagem preenchida. Nada é enviado sem a sua confirmação por lá.</p>
+      <button class="btn solid" type="submit"><span>Enviar pelo WhatsApp</span></button>
+      <p class="form-note">Ao enviar, você é direcionado ao WhatsApp com a mensagem preenchida. Nada é enviado sem a sua confirmação por lá, e nenhum dado fica salvo neste site.</p>
     </form>
   </div>
 </section>
 
-<!-- ===== RODAPÉ ===== -->
+</main>
+
+<!-- ============================================================
+     RODAPÉ — aviso legal e assinatura
+     ============================================================ -->
 <footer>
   <div class="wrap">
-    <img class="logo" src="assets/logo-cabecalho.png" alt="Héllica Cristina — Advogada">
+    <img class="logo" src="assets/logo-cabecalho.png" alt="Héllica Cristina — Advogada" width="1434" height="362">
     <hr class="rule">
     <p class="legal">Este site tem caráter exclusivamente informativo e não constitui promessa de resultado, nos termos do Provimento nº 205/2021 da OAB. Cada caso depende da análise individual dos fatos e documentos. Héllica Cristina — Advogada, OAB/TO 10.784. Escritório on-line.</p>
-    <p class="copy">© <span id="ano"></span> Héllica Cristina · Advocacia Trabalhista</p>
+    <p class="copy">© <span id="ano">2026</span> Héllica Cristina · Advocacia Trabalhista</p>
   </div>
 </footer>
 
+<!-- Botão flutuante do WhatsApp -->
 <a class="wa-float" href="https://wa.me/5563992371552?text=Ol%C3%A1%2C%20Dra.%20H%C3%A9llica.%20Gostaria%20de%20uma%20consulta%20sobre%20uma%20quest%C3%A3o%20trabalhista%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
 </a>
-<!-- ===== SCRIPTS (arquivo separado: js/script.js) ===== -->
+
+<!-- ===== Scripts (arquivo separado: js/script.js) ===== -->
 <script src="js/script.js" defer></script>
 </body>
 </html>

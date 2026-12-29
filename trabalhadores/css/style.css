@@ -1,0 +1,641 @@
+/* ============================================================
+   HÉLLICA CRISTINA — Versão moderna — trabalhador
+   Arquivo de estilos. Para trocar cores, edite as variáveis
+   em :root logo abaixo. Seções marcadas com comentários.
+   ============================================================ */
+
+/* ==========================================================
+         1. VARIÁVEIS — identidade da logo, leitura contemporânea
+         Petróleo profundo · dourado champanhe · branco
+         ========================================================== */
+      :root {
+        --petroleo: #08262e;
+        --petroleo-2: #0c333d;
+        --petroleo-3: #11414d;
+        --petroleo-fundo: #051a20;
+        --dourado: #c2a37e;
+        --dourado-claro: #dec7a6;
+        --dourado-escuro: #8a6a42;
+        --branco: #ffffff;
+        --papel: #fbfaf8;
+        --papel-2: #f3f0ea;
+        --tinta: #15282d;
+        --tinta-suave: #526368;
+        --linha: rgba(194, 163, 126, 0.38);
+        --linha-clara: rgba(8, 38, 46, 0.1);
+        --verde-wa: #0e7c43;
+        --verde-wa-hover: #0a6838;
+        --serif: "Playfair Display", "Times New Roman", serif;
+        --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+        --raio: 22px;
+        --raio-painel: 36px;
+        --sombra: 0 24px 50px -18px rgba(8, 38, 46, 0.22);
+        --sombra-suave: 0 10px 30px -12px rgba(8, 38, 46, 0.14);
+      }
+
+      /* ==========================================================
+         2. BASE
+         ========================================================== */
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.68;
+        color: var(--tinta);
+        background: var(--papel);
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--dourado); color: var(--petroleo); }
+      img { max-width: 100%; display: block; }
+      h1, h2, h3 { font-family: var(--serif); font-weight: 560; line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      section { scroll-margin-top: 96px; }
+      .container { width: min(1180px, 100% - 48px); margin-inline: auto; }
+      button, select, summary, input, textarea { font-family: inherit; }
+      button, summary, select, input { min-height: 44px; }
+      :focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; border-radius: 6px; }
+
+      /* Rótulo em pílula fina — assinatura discreta das seções */
+      .rotulo {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 12px; font-weight: 700;
+        letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--dourado-escuro);
+        border: 1px solid var(--linha);
+        border-radius: 999px;
+        padding: 8px 16px 8px 14px;
+        background: rgba(194, 163, 126, 0.07);
+      }
+      .rotulo::before {
+        content: ""; width: 6px; height: 6px; flex: none;
+        background: var(--dourado); transform: rotate(45deg);
+      }
+      .rotulo--claro { color: var(--dourado-claro); background: rgba(194, 163, 126, 0.1); }
+
+      .titulo-secao {
+        font-size: clamp(34px, 4.6vw, 54px);
+        color: var(--petroleo);
+        margin-top: 24px;
+        max-width: 760px;
+        text-wrap: balance;
+      }
+      .titulo-secao em { font-style: italic; font-weight: 500; color: var(--dourado-escuro); }
+      .texto-secao { color: var(--tinta-suave); max-width: 640px; margin-top: 18px; font-size: 17.5px; }
+
+      /* ==========================================================
+         3. BOTÕES
+         ========================================================== */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 54px; padding: 14px 30px;
+        border-radius: 999px; border: 1px solid transparent;
+        font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
+        text-decoration: none; cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .btn:hover { transform: translateY(-2px); }
+      .btn:active { transform: translateY(0) scale(0.99); }
+      .btn-wa { background: var(--verde-wa); color: #fff; box-shadow: 0 14px 28px -12px rgba(14, 124, 67, 0.55); }
+      .btn-wa:hover { background: var(--verde-wa-hover); }
+      .btn-dourado { background: var(--dourado); color: var(--petroleo); }
+      .btn-dourado:hover { background: var(--dourado-claro); }
+      .btn-contorno { border-color: rgba(255,255,255,0.4); color: #fff; background: rgba(255,255,255,0.04); }
+      .btn-contorno:hover { border-color: var(--dourado); color: var(--dourado-claro); }
+      .btn-contorno-escuro { border-color: var(--petroleo); color: var(--petroleo); background: transparent; }
+      .btn-contorno-escuro:hover { background: var(--petroleo); color: #fff; }
+
+      /* ==========================================================
+         4. CABEÇALHO — translúcido, encolhe ao rolar
+         ========================================================== */
+      .cabecalho {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(8, 38, 46, 0.92);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(194, 163, 126, 0.22);
+        transition: box-shadow 0.25s ease, background 0.25s ease;
+      }
+      .cabecalho.com-sombra {
+        background: rgba(6, 30, 37, 0.97);
+        box-shadow: 0 18px 40px -18px rgba(5, 26, 32, 0.65);
+      }
+      .cabecalho-inner {
+        display: flex; align-items: center; gap: 28px;
+        min-height: 78px; padding-block: 10px;
+        transition: min-height 0.25s ease;
+      }
+      .cabecalho.com-sombra .cabecalho-inner { min-height: 64px; }
+      .marca { display: flex; align-items: center; gap: 14px; text-decoration: none; flex: none; }
+      .marca img { height: 50px; width: auto; transition: height 0.25s ease; }
+      .cabecalho.com-sombra .marca img { height: 42px; }
+      .marca-texto { display: none; }
+      .nav { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+      .nav a {
+        color: rgba(255,255,255,0.82); text-decoration: none;
+        font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+        padding: 10px 14px; border-radius: 999px;
+        transition: color 0.18s ease, background 0.18s ease;
+      }
+      .nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+      .nav a.ativo { color: var(--dourado-claro); background: rgba(194,163,126,0.14); }
+      .nav .btn { min-height: 46px; padding: 10px 22px; font-size: 15px; margin-left: 14px; }
+      .btn-menu {
+        display: none; margin-left: auto;
+        background: rgba(255,255,255,0.05); border: 1px solid var(--linha);
+        color: #fff; border-radius: 999px; padding: 10px 20px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+      }
+
+      /* ==========================================================
+         5. HERO — tipografia grande, monograma em marca d'água
+         ========================================================== */
+      .hero {
+        position: relative; overflow: hidden;
+        background:
+          radial-gradient(1000px 560px at 92% -12%, rgba(194,163,126,0.2), transparent 62%),
+          radial-gradient(700px 500px at -10% 110%, rgba(17,65,77,0.75), transparent 65%),
+          linear-gradient(158deg, var(--petroleo-2), var(--petroleo) 58%, var(--petroleo-fundo));
+        color: #fff;
+      }
+      .hero::before {
+        content: ""; position: absolute; inset: 0;
+        background: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 118px);
+        pointer-events: none;
+      }
+      .hero::after {
+        content: ""; position: absolute;
+        right: -70px; top: 50%; transform: translateY(-52%);
+        width: 560px; height: 736px;
+        background: url("../assets/monograma-marca-dagua.png") center / contain no-repeat;
+        opacity: 0.06; pointer-events: none;
+      }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.18fr 0.82fr;
+        gap: 72px; align-items: center;
+        padding-block: clamp(64px, 9vw, 118px) clamp(56px, 7vw, 88px);
+        position: relative; z-index: 1;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 5.9vw, 74px);
+        line-height: 1.05;
+        margin-top: 28px;
+        text-wrap: balance;
+      }
+      .hero h1 em { font-style: italic; font-weight: 500; color: var(--dourado-claro); }
+      .hero-sub { margin-top: 26px; font-size: 19px; line-height: 1.7; color: rgba(255,255,255,0.8); max-width: 560px; }
+      .hero-sub strong { color: #fff; font-weight: 700; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+      .hero-nota { margin-top: 22px; font-size: 14.5px; color: rgba(255,255,255,0.62); display: flex; align-items: center; gap: 9px; }
+      .hero-nota svg { width: 17px; height: 17px; color: var(--dourado); flex: none; }
+
+      /* Cartão de credenciais — vidro fosco sobre o petróleo */
+      .cartao-hero {
+        position: relative;
+        border: 1px solid rgba(222, 199, 166, 0.28);
+        border-radius: 28px;
+        background: linear-gradient(165deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025) 55%);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 40px 80px -32px rgba(0,0,0,0.6);
+        padding: 44px 38px 34px;
+        text-align: center;
+      }
+      .cartao-hero::before {
+        content: ""; position: absolute; top: 0; left: 38px; right: 38px; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+      }
+      .cartao-hero img.monograma { height: 156px; width: auto; margin-inline: auto; }
+      .cartao-hero .nome {
+        font-family: var(--serif); font-size: 31px; font-weight: 560;
+        letter-spacing: 0.04em; margin-top: 26px;
+      }
+      .cartao-hero .cargo {
+        font-size: 12.5px; font-weight: 700; letter-spacing: 0.42em;
+        text-transform: uppercase; color: var(--dourado-claro); margin-top: 8px;
+      }
+      .credenciais {
+        list-style: none; margin: 30px 0 0; padding: 0;
+        display: grid; text-align: left;
+      }
+      .credenciais li {
+        display: flex; gap: 12px; align-items: baseline;
+        font-size: 15.5px; color: rgba(255,255,255,0.86);
+        padding-block: 13px;
+        border-top: 1px solid rgba(222,199,166,0.18);
+      }
+      .credenciais li::before {
+        content: ""; width: 6px; height: 6px; background: var(--dourado);
+        transform: rotate(45deg); flex: none; position: relative; top: -2px;
+      }
+      .credenciais strong { color: #fff; font-weight: 700; }
+
+      /* Faixa de confiança */
+      .faixa {
+        border-top: 1px solid rgba(222,199,166,0.18);
+        background: rgba(5,26,32,0.42);
+        position: relative; z-index: 1;
+      }
+      .faixa-inner {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        padding-block: 30px; gap: 24px;
+      }
+      .faixa-item { display: flex; gap: 15px; align-items: center; }
+      .faixa-item svg {
+        width: 24px; height: 24px; color: var(--dourado-claro); flex: none;
+        padding: 11px; box-sizing: content-box;
+        border: 1px solid rgba(222,199,166,0.3); border-radius: 50%;
+        background: rgba(194,163,126,0.08);
+      }
+      .faixa-item span { font-size: 14.5px; line-height: 1.4; color: rgba(255,255,255,0.72); }
+      .faixa-item strong { display: block; color: #fff; font-weight: 700; font-size: 15.5px; }
+
+      /* ==========================================================
+         6. SITUAÇÕES ("Você se reconhece?")
+         ========================================================== */
+      .secao { padding-block: clamp(72px, 10vw, 124px); }
+      .situacoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+      .situacao {
+        position: relative; overflow: hidden;
+        text-align: left; cursor: pointer;
+        background: var(--branco); border: 1px solid var(--linha-clara);
+        border-radius: var(--raio); padding: 32px 28px 28px;
+        box-shadow: var(--sombra-suave);
+        transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        color: var(--tinta);
+      }
+      .situacao::before {
+        content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 2px;
+        background: linear-gradient(90deg, var(--dourado), transparent);
+        transform: scaleX(0); transform-origin: left;
+        transition: transform 0.35s ease;
+      }
+      .situacao:hover { border-color: rgba(194,163,126,0.55); transform: translateY(-5px); box-shadow: var(--sombra); }
+      .situacao:hover::before { transform: scaleX(1); }
+      .situacao .icone {
+        width: 54px; height: 54px; border-radius: 16px;
+        background: var(--petroleo); display: grid; place-items: center;
+        color: var(--dourado-claro); margin-bottom: 20px;
+        transition: background 0.22s ease;
+      }
+      .situacao:hover .icone { background: var(--petroleo-3); }
+      .situacao .icone svg { width: 25px; height: 25px; }
+      .situacao h3 { font-size: 22px; color: var(--petroleo); }
+      .situacao p { color: var(--tinta-suave); font-size: 15.5px; margin-top: 10px; }
+      .situacao .acao {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+        font-size: 14.5px; font-weight: 700; color: var(--dourado-escuro);
+      }
+      .situacao .acao svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+      .situacao:hover .acao svg { transform: translateX(4px); }
+      .situacoes-nota { margin-top: 32px; color: var(--tinta-suave); font-size: 15.5px; }
+      .situacoes-nota a { color: var(--dourado-escuro); font-weight: 700; text-underline-offset: 3px; }
+
+      /* ==========================================================
+         7. PAINÉIS ESCUROS (áreas e contato)
+         ========================================================== */
+      .secao-escura {
+        background:
+          radial-gradient(900px 480px at 100% 0%, rgba(194,163,126,0.14), transparent 60%),
+          linear-gradient(165deg, var(--petroleo-2), var(--petroleo) 60%, var(--petroleo-fundo));
+        color: #fff; position: relative; overflow: hidden;
+        margin-inline: 16px;
+        border-radius: var(--raio-painel);
+      }
+      .secao-escura .titulo-secao { color: #fff; }
+      .secao-escura .titulo-secao em { color: var(--dourado-claro); }
+      .secao-escura .texto-secao { color: rgba(255,255,255,0.74); }
+
+      /* Áreas de atuação (acordeão) */
+      .areas { margin-top: 52px; border-top: 1px solid rgba(222,199,166,0.22); }
+      .area { border-bottom: 1px solid rgba(222,199,166,0.22); }
+      .area summary {
+        list-style: none; cursor: pointer;
+        display: flex; align-items: center; gap: 24px;
+        padding: 28px 10px;
+        border-radius: 14px;
+        transition: background 0.2s ease;
+      }
+      .area summary::-webkit-details-marker { display: none; }
+      .area summary:hover { background: rgba(255,255,255,0.035); }
+      .area .numero {
+        font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--dourado);
+        width: 42px; flex: none;
+      }
+      .area summary h3 { font-size: clamp(21px, 2.7vw, 28px); flex: 1; transition: color 0.2s ease; }
+      .area[open] summary h3 { color: var(--dourado-claro); }
+      .area .mais {
+        width: 42px; height: 42px; flex: none; border-radius: 50%;
+        border: 1px solid rgba(222,199,166,0.4); display: grid; place-items: center;
+        color: var(--dourado-claro);
+        transition: transform 0.3s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+      .area .mais svg { width: 17px; height: 17px; }
+      .area summary:hover .mais { border-color: var(--dourado); }
+      .area[open] .mais { transform: rotate(45deg); background: rgba(194,163,126,0.18); }
+      .area-corpo { padding: 2px 10px 34px 76px; max-width: 800px; color: rgba(255,255,255,0.82); }
+      .area-corpo p + p { margin-top: 12px; }
+      .area-corpo .topicos { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; padding: 0; list-style: none; }
+      .area-corpo .topicos li {
+        font-size: 13.5px; font-weight: 600;
+        border: 1px solid rgba(222,199,166,0.38); border-radius: 999px;
+        padding: 7px 15px; color: var(--dourado-claro);
+        background: rgba(194,163,126,0.07);
+      }
+
+      /* ==========================================================
+         8. SOBRE
+         ========================================================== */
+      .sobre-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 68px; align-items: center; }
+      .sobre-arte {
+        position: relative;
+        background:
+          radial-gradient(520px 340px at 50% -10%, rgba(194,163,126,0.2), transparent 65%),
+          linear-gradient(165deg, var(--petroleo-2), var(--petroleo-fundo));
+        border-radius: 28px;
+        box-shadow: var(--sombra);
+        padding: 64px 44px 52px; text-align: center;
+      }
+      .sobre-arte::before {
+        content: ""; position: absolute; inset: 14px;
+        border: 1px solid rgba(222,199,166,0.28); border-radius: 18px; pointer-events: none;
+      }
+      .sobre-arte img { margin-inline: auto; position: relative; }
+      .sobre-arte .legenda {
+        margin-top: 34px; font-size: 12.5px; letter-spacing: 0.36em;
+        text-transform: uppercase; color: var(--dourado-claro); font-weight: 700;
+      }
+      .sobre-texto p { color: var(--tinta-suave); margin-top: 18px; font-size: 17.5px; }
+      .sobre-texto p strong { color: var(--petroleo); font-weight: 700; }
+      .assinatura {
+        margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--linha-clara);
+        display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: baseline;
+      }
+      .assinatura .nome { font-family: var(--serif); font-size: 27px; color: var(--petroleo); }
+      .assinatura .oab { font-size: 13.5px; font-weight: 700; letter-spacing: 0.22em; color: var(--dourado-escuro); text-transform: uppercase; }
+
+      /* ==========================================================
+         9. COMO FUNCIONA — linha do tempo discreta
+         ========================================================== */
+      .secao-papel-2 { background: var(--papel-2); }
+      .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; position: relative; }
+      .passos::before {
+        content: ""; position: absolute; top: 46px; left: 6%; right: 6%;
+        border-top: 1px dashed rgba(138, 106, 66, 0.45);
+      }
+      .passo {
+        background: var(--branco); border: 1px solid var(--linha-clara);
+        border-radius: var(--raio); padding: 34px 26px 30px; position: relative;
+        box-shadow: var(--sombra-suave);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+      }
+      .passo:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+      .passo .num {
+        font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1;
+        color: var(--dourado-escuro);
+        display: inline-grid; place-items: center;
+        width: 64px; height: 64px; border-radius: 50%;
+        background: var(--papel); border: 1px solid var(--linha);
+        position: relative; z-index: 1;
+      }
+      .passo h3 { font-size: 21px; color: var(--petroleo); margin-top: 22px; }
+      .passo p { color: var(--tinta-suave); font-size: 15.5px; margin-top: 10px; }
+      .passo p strong { color: var(--petroleo); }
+      .como-cta { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+      .como-cta p { color: var(--tinta-suave); font-size: 15.5px; }
+
+      /* ==========================================================
+         10. DIFERENCIAIS
+         ========================================================== */
+      .diferenciais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 52px; }
+      .diferencial {
+        padding: 34px 28px 30px;
+        background: var(--branco);
+        border: 1px solid var(--linha-clara);
+        border-radius: var(--raio);
+        box-shadow: var(--sombra-suave);
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+      .diferencial:hover { transform: translateY(-4px); border-color: rgba(194,163,126,0.55); box-shadow: var(--sombra); }
+      .diferencial svg {
+        width: 26px; height: 26px; color: var(--dourado-escuro);
+        padding: 12px; box-sizing: content-box;
+        background: rgba(194,163,126,0.13); border-radius: 15px;
+      }
+      .diferencial h3 { font-size: 20px; color: var(--petroleo); margin-top: 20px; }
+      .diferencial p { color: var(--tinta-suave); font-size: 15px; margin-top: 9px; }
+
+      /* ==========================================================
+         11. DÚVIDAS FREQUENTES — cartões
+         ========================================================== */
+      .faq { margin-top: 52px; max-width: 880px; display: grid; gap: 14px; }
+      .faq details {
+        background: var(--branco);
+        border: 1px solid var(--linha-clara);
+        border-radius: 18px;
+        box-shadow: var(--sombra-suave);
+        transition: border-color 0.2s ease;
+      }
+      .faq details[open] { border-color: rgba(194,163,126,0.6); }
+      .faq summary {
+        list-style: none; cursor: pointer;
+        display: flex; align-items: center; gap: 18px; padding: 24px 26px;
+        font-size: 18px; font-weight: 700; color: var(--petroleo);
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .mais {
+        margin-left: auto; width: 36px; height: 36px; flex: none; border-radius: 50%;
+        border: 1px solid var(--linha); display: grid; place-items: center;
+        color: var(--dourado-escuro);
+        transition: transform 0.3s ease, background 0.2s ease;
+      }
+      .faq summary .mais svg { width: 15px; height: 15px; }
+      .faq details[open] summary .mais { transform: rotate(45deg); background: rgba(194,163,126,0.15); }
+      .faq .resposta { padding: 0 26px 28px; color: var(--tinta-suave); max-width: 760px; }
+      .faq .resposta p + p { margin-top: 10px; }
+      .faq .resposta strong { color: var(--petroleo); }
+
+      /* ==========================================================
+         12. CONTATO
+         ========================================================== */
+      .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 68px; align-items: start; }
+      .contato-info p { color: rgba(255,255,255,0.78); margin-top: 18px; font-size: 17.5px; max-width: 480px; }
+      .canais { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 14px; }
+      .canais li {
+        display: flex; gap: 16px; align-items: center;
+        border: 1px solid rgba(222,199,166,0.2);
+        background: rgba(255,255,255,0.04);
+        border-radius: 18px; padding: 16px 20px;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .canais li:hover { border-color: rgba(222,199,166,0.45); background: rgba(255,255,255,0.06); }
+      .canais .icone {
+        width: 50px; height: 50px; flex: none; border-radius: 15px;
+        background: rgba(194,163,126,0.14);
+        display: grid; place-items: center; color: var(--dourado-claro);
+      }
+      .canais .icone svg { width: 22px; height: 22px; }
+      .canais .rotulo-canal { font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+      .canais .valor { font-size: 18.5px; font-weight: 700; color: #fff; }
+      .canais a.valor { text-decoration: none; }
+      .canais a.valor:hover { color: var(--dourado-claro); }
+
+      .formulario {
+        background: var(--branco); color: var(--tinta);
+        border-radius: 26px; padding: 40px 38px 36px;
+        box-shadow: 0 44px 80px -30px rgba(0,0,0,0.55);
+      }
+      .formulario h3 { font-size: 27px; color: var(--petroleo); }
+      .formulario .form-sub { color: var(--tinta-suave); font-size: 15px; margin-top: 9px; }
+      .campo { margin-top: 22px; }
+      .campo label { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--petroleo); margin-bottom: 9px; }
+      .campo input, .campo select, .campo textarea {
+        width: 100%; border: 1px solid #ddd6c8; border-radius: 13px;
+        padding: 14px 16px; font-size: 16px; color: var(--tinta);
+        background: var(--papel); outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+      .campo textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
+      .campo input:focus, .campo select:focus, .campo textarea:focus {
+        border-color: var(--dourado); background: #fff;
+        box-shadow: 0 0 0 4px rgba(194,163,126,0.22);
+      }
+      .formulario .btn { width: 100%; margin-top: 28px; }
+      .form-nota { margin-top: 15px; font-size: 13.5px; color: var(--tinta-suave); text-align: center; }
+
+      /* ==========================================================
+         13. RODAPÉ
+         ========================================================== */
+      .rodape { background: var(--petroleo-fundo); color: rgba(255,255,255,0.74); margin-top: 16px; }
+      .rodape-grid {
+        display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 48px;
+        padding-block: 64px 44px;
+      }
+      .rodape img.logo-rodape { height: 60px; width: auto; }
+      .rodape .rodape-desc { margin-top: 20px; font-size: 15px; max-width: 360px; }
+      .rodape h4 {
+        font-family: var(--sans); font-size: 12px; font-weight: 700;
+        letter-spacing: 0.28em; text-transform: uppercase; color: var(--dourado-claro);
+        margin: 0 0 20px;
+      }
+      .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; }
+      .rodape a { text-decoration: none; padding-block: 4px; display: inline-block; transition: color 0.18s ease; }
+      .rodape a:hover { color: var(--dourado-claro); }
+      .aviso-oab {
+        border-top: 1px solid rgba(222,199,166,0.18);
+        padding-block: 28px 38px;
+        font-size: 13.5px; line-height: 1.72; color: rgba(255,255,255,0.52);
+      }
+      .aviso-oab strong { color: rgba(255,255,255,0.82); font-weight: 700; }
+
+      /* ==========================================================
+         14. BOTÃO FLUTUANTE DO WHATSAPP
+         ========================================================== */
+      .wa-flutuante {
+        position: fixed; right: 22px; z-index: 60;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        height: 60px; min-width: 60px; border-radius: 999px;
+        padding-inline: 17px;
+        background: var(--verde-wa); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0;
+        box-shadow: 0 18px 36px -10px rgba(5,26,32,0.55);
+        text-decoration: none;
+        transition: transform 0.22s ease, background 0.22s ease, gap 0.22s ease;
+      }
+      .wa-flutuante .wa-texto {
+        max-width: 0; overflow: hidden; white-space: nowrap;
+        font-size: 15px; font-weight: 700;
+        transition: max-width 0.3s ease;
+      }
+      .wa-flutuante:hover { background: var(--verde-wa-hover); transform: translateY(-3px); gap: 10px; }
+      .wa-flutuante:hover .wa-texto, .wa-flutuante:focus-visible .wa-texto { max-width: 160px; }
+      .wa-flutuante svg { width: 27px; height: 27px; flex: none; }
+
+      /* ==========================================================
+         15. ANIMAÇÃO DISCRETA AO ROLAR
+         O estado inicial só é aplicado pelo JS a elementos fora
+         da tela — sem JS, tudo permanece visível.
+         ========================================================== */
+      .revelar { transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+      .revelar.pre { opacity: 0; transform: translateY(26px); }
+      .hero .revelar { transition-duration: 0.9s; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .revelar, .revelar.pre { opacity: 1; transform: none; transition: none; }
+        * { transition-duration: 0.01ms !important; }
+        .btn:hover, .situacao:hover, .passo:hover, .diferencial:hover, .wa-flutuante:hover { transform: none; }
+      }
+
+      /* ==========================================================
+         16. RESPONSIVO
+         ========================================================== */
+      @media (max-width: 1060px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 52px; }
+        .hero::after { right: -220px; opacity: 0.045; }
+        .cartao-hero { max-width: 540px; }
+        .situacoes { grid-template-columns: repeat(2, 1fr); }
+        .passos { grid-template-columns: repeat(2, 1fr); }
+        .passos::before { display: none; }
+        .diferenciais { grid-template-columns: repeat(2, 1fr); }
+        .sobre-grid, .contato-grid { grid-template-columns: 1fr; gap: 52px; }
+        .sobre-arte { max-width: 540px; }
+        .faixa-inner { grid-template-columns: repeat(2, 1fr); }
+        .rodape-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 880px) {
+        .nav {
+          display: none; position: absolute; top: calc(100% + 10px); left: 14px; right: 14px;
+          flex-direction: column; align-items: stretch; gap: 4px;
+          background: var(--petroleo-2);
+          border: 1px solid rgba(222,199,166,0.28);
+          border-radius: 20px;
+          box-shadow: 0 34px 60px -20px rgba(5,26,32,0.7);
+          padding: 14px;
+        }
+        .nav.aberta { display: flex; }
+        .nav a { padding: 14px 16px; font-size: 16.5px; border-radius: 13px; }
+        .nav .btn { margin: 10px 0 2px; width: 100%; }
+        .btn-menu { display: block; }
+        .marca img { height: 44px; }
+        .cabecalho.com-sombra .marca img { height: 40px; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 16px; }
+        .container { width: calc(100% - 40px); }
+        .secao { padding-block: 68px; }
+        .secao-escura { margin-inline: 8px; border-radius: 26px; }
+        .situacoes, .passos, .diferenciais { grid-template-columns: 1fr; }
+        .hero-grid { padding-block: 56px 52px; gap: 44px; }
+        .hero h1 { font-size: 41px; }
+        .hero-sub { font-size: 17.5px; }
+        .hero-ctas .btn { width: 100%; }
+        .cartao-hero { padding: 36px 26px 28px; }
+        .cartao-hero img.monograma { height: 132px; }
+        .faixa-inner { grid-template-columns: 1fr; gap: 18px; padding-block: 26px; }
+        .area summary { gap: 14px; padding: 24px 4px; }
+        .area .numero { display: none; }
+        .area-corpo { padding-left: 4px; padding-right: 4px; }
+        .sobre-arte { padding: 52px 30px 44px; }
+        .faq summary { padding: 21px 20px; font-size: 17px; }
+        .faq .resposta { padding: 0 20px 24px; }
+        .formulario { padding: 32px 24px 28px; }
+        .rodape-grid { grid-template-columns: 1fr; gap: 36px; padding-block: 52px 36px; }
+        .wa-flutuante { right: 16px; }
+        .rotulo { font-size: 10.5px; letter-spacing: 0.13em; padding: 7px 13px 7px 11px; white-space: nowrap; }
+      }
+
+      /* Entrada suave do hero ao carregar */
+      @keyframes entrada-hero {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .hero-grid > div { animation: entrada-hero 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+      .hero-grid > .cartao-hero { animation-delay: 0.16s; }
+      .faixa { animation: entrada-hero 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s both; }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-grid > div, .faixa { animation: none; }
+      }
